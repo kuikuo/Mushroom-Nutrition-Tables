@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mushroom nutrient tables</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Mushroom nutrient tables</h1>
+<p class="summary" id="summary"></p>
+<nav aria-label="Sections">
+<a href="#verified">Verified profiles</a>
+<a href="#reported">Reported / unverified</a>
+<a href="#missing">No data</a>
+<a href="#limits">Limitations</a>
+</nav>
+<p class="note">
+Values are nutrient amounts per 100 g on the mass basis stated in the row. A dash (<b>–</b>) means not reported, not zero.
+Fresh-weight and dry-weight rows are different bases and must not be compared directly. Click a verified row to open its full nutrient panel.
+Catalogue edibility is historical and is not a safety certification.
+</p>
+</header>
+
+<main>
+
+<section id="verified">
+<h2>1. Verified composition profiles</h2>
+<p class="section-intro">
+Each row is one imported sample, preparation, substrate, strain or site. Values were transcribed from a cited numeric table and checked against its stated units and mass basis. Caveats are shown per row; open a row for the complete 96-field panel, the source citation and the source table/page.
+<span id="unmatched-note"></span>
+</p>
+<div class="controls">
+<label>Search <input type="search" id="profile-search" placeholder="species, form, source, remark…" autocomplete="off"></label>
+<label><input type="checkbox" id="profile-caveats"> Only rows with caveats (<span id="caveat-count"></span>)</label>
+<span class="count" id="profile-count"></span>
+<span class="hint">Click a column heading to sort. Scroll sideways for more columns.</span>
+</div>
+<div class="table-wrap tall">
+<table id="profiles-table">
+<caption class="sr-only">Verified mushroom composition profiles</caption>
+<thead>
+<tr>
+<th class="sortable" data-sort="taxon">Taxon</th>
+<th>Form / sample</th>
+<th>Basis</th>
+<th class="sortable num" data-sort="energy">Energy<br><span class="unit">kcal</span></th>
+<th class="sortable num" data-sort="water">Water<br><span class="unit">g</span></th>
+<th class="sortable num" data-sort="protein">Protein<br><span class="unit">g</span></th>
+<th class="sortable num" data-sort="fat">Fat<br><span class="unit">g</span></th>
+<th class="sortable num" data-sort="carb">Carb<br><span class="unit">g</span></th>
+<th class="sortable num" data-sort="fiber">Fiber<br><span class="unit">g</span></th>
+<th class="sortable num" data-sort="sugars">Sugars<br><span class="unit">g</span></th>
+<th class="sortable num" data-sort="ash">Ash<br><span class="unit">g</span></th>
+<th class="sortable num" data-sort="potassium" title="Potassium">K<br><span class="unit">mg</span></th>
+<th class="sortable num" data-sort="phosphorus" title="Phosphorus">P<br><span class="unit">mg</span></th>
+<th class="sortable num" data-sort="magnesium" title="Magnesium">Mg<br><span class="unit">mg</span></th>
+<th class="sortable num" data-sort="calcium" title="Calcium">Ca<br><span class="unit">mg</span></th>
+<th class="sortable num" data-sort="iron" title="Iron">Fe<br><span class="unit">mg</span></th>
+<th class="sortable num" data-sort="zinc" title="Zinc">Zn<br><span class="unit">mg</span></th>
+<th class="sortable num" data-sort="selenium" title="Selenium">Se<br><span class="unit">µg</span></th>
+<th class="sortable num" data-sort="n">Values<br><span class="unit">count</span></th>
+<th>Caveats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody id="profiles-body"></tbody>
+</table>
+</div>
+</section>
+
+<section id="reported">
+<h2>2. Reported but not verified</h2>
+<p class="section-intro">
+Source-reported values that were deliberately kept out of the verified panel. They may be correct, but the mass basis, units, mass closure or comparability could not be resolved, so merging them would assert more than the source supports. The reason is given for every row.
+</p>
+<div class="controls">
+<label>Search <input type="search" id="reported-search" placeholder="species, nutrient, source, reason…" autocomplete="off"></label>
+<span class="count" id="reported-count"></span>
+</div>
+<div class="table-wrap tall">
+<table id="reported-table">
+<caption class="sr-only">Reported values not merged into the verified panel</caption>
+<thead>
+<tr>
+<th>Taxon</th>
+<th>Sample / preparation</th>
+<th>Nutrient</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Why it is not in the verified panel</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody id="reported-body"></tbody>
+</table>
+</div>
+
+<h3 id="conflicts">Catalogue conflicts awaiting human review</h3>
+<p class="section-intro">
+Rows that appear to describe the same biological taxon under two names, or whose only species-level table is unusable. Nothing has been merged or re-pointed.
+</p>
+<div class="table-wrap">
+<table id="conflicts-table">
+<caption class="sr-only">Catalogue conflicts</caption>
+<thead>
+<tr><th>Code</th><th>Taxon</th><th>FES</th><th class="num">Profiles</th><th>Evidence / decision</th></tr>
+</thead>
+<tbody id="conflicts-body"></tbody>
+</table>
+</div>
+
+<h3 id="audit">Profiles that failed re-verification</h3>
+<p class="section-intro">
+These rows are in the verified table but their printed values could not be checked against a primary copy. They are flagged, not deleted.
+</p>
+<div class="table-wrap">
+<table id="audit-table">
+<caption class="sr-only">Audit-unverified profiles</caption>
+<thead>
+<tr><th>Profile</th><th>Taxon</th><th>Code</th><th>Issue</th></tr>
+</thead>
+<tbody id="audit-body"></tbody>
+</table>
+</div>
+</section>
+
+<section id="missing">
+<h2>3. No composition data</h2>
+<p class="section-intro">
+Catalogue taxa with no verified profile. The status column separates a genuine literature search from a screen, a paywall and an unresolved taxonomy question:
+<b>No usable source</b> = a full search found no accessible primary numeric table with a stated basis;
+<b>Screen only</b> = a bounded screen was negative, but the blocking-venue Stage-2 pass was never completed;
+<b>Paywalled</b> = a species-level table exists but the full text was closed;
+<b>Conflict</b> = taxonomy or data quality unresolved. These are not proof that no source exists.
+The <span data-count="conflict"></span> conflict rows are <a href="#conflicts">listed in section 2</a>; this table excludes them.
+</p>
+<div class="controls">
+<label>Search <input type="search" id="missing-search" placeholder="taxon, code, status, evidence…" autocomplete="off"></label>
+<label>Status
+<select id="missing-status">
+<option value="">All statuses</option>
+<option value="no_usable_source">No usable source</option>
+<option value="paywalled_retry">Paywalled</option>
+<option value="screened_negative_stage1">Screen only</option>
+</select>
+</label>
+<label>Sort
+<select id="missing-sort">
+<option value="reports">Most reports</option>
+<option value="code">Catalogue code</option>
+<option value="name">Taxon name</option>
+</select>
+</label>
+<span class="count" id="missing-count"></span>
+<span class="hint"><button type="button" class="linkbtn" data-status="paywalled_retry">Only paywalled leads</button> · <button type="button" class="linkbtn" data-status="screened_negative_stage1">Only screen-only</button> · <button type="button" class="linkbtn" data-status="">Clear filter</button></span>
+</div>
+<div class="table-wrap tall">
+<table id="missing-table">
+<caption class="sr-only">Catalogue taxa without composition data</caption>
+<thead>
+<tr>
+<th class="num">Code</th>
+<th>Taxon</th>
+<th>FES</th>
+<th class="num">E1</th>
+<th class="num">E2</th>
+<th class="num">E3</th>
+<th class="num">Poison</th>
+<th class="num">Reports</th>
+<th>Status</th>
+<th>Why / lead</th>
+</tr>
+</thead>
+<tbody id="missing-body"></tbody>
+</table>
+</div>
+</section>
+
+<section id="limits">
+<h2>4. What has not been explored</h2>
+
+<p><b>Coverage.</b> The catalogue contains <span data-count="catalogue"></span> E1/E2 taxa. <span data-count="importedTaxa"></span> have at least one verified profile; <span data-count="noData"></span> have none. The workbook holds <span data-count="profiles"></span> profiles and <span data-count="populated"></span> populated nutrient measurements from <span data-count="sourceNames"></span> source names. This is a literature sample, not a complete composition database.</p>
+
+<p><b>“No usable source” is a dated judgement, not proof of absence.</b> <span data-count="noUsable"></span> taxa were searched to closure and no accessible primary table with a stated basis was found. Access changes: several earlier closures were later reopened when a new paper or a repository copy became available. A genuine newer primary table is enough to reopen any row.</p>
+
+<p><b>Three groups are weaker than a closure:</b></p>
+<ul>
+<li><b><span data-count="paywalled"></span> paywalled leads.</b> A species-level table was located but the full text was closed. These are the best retry targets, not searches that failed.</li>
+<li><b><span data-count="screenOnly"></span> screen-only taxa.</b> These had a bounded screen, not the mandatory structured final pass. The main blocking venues were Chinese-language databases (about 40), AJOL/African venues (about 22) and earlier shards (about 138). None should be counted as closed.</li>
+<li><b><span data-count="conflict"></span> conflicts.</b> Duplicate catalogue rows or unresolved data-quality questions. They need a human taxonomic or editorial decision before anything is merged.</li>
+</ul>
+
+<p><b>Sources still unread or degraded.</b> The following could hide a species-level table. Each is a known false-negative risk for the closures that depend on it.</p>
+<div class="table-wrap">
+<table>
+<caption class="sr-only">Unread or degraded sources</caption>
+<thead>
+<tr><th>Source</th><th>What it is</th><th>Why it is still unread</th><th>What it affects</th><th>How to clear it</th></tr>
+</thead>
+<tbody>
+<tr><td>TUR45</td><td>Turkish multi-species composition study</td><td>Repository PDF was lost with the temporary corpus; the live endpoint returns HTTP 403/SSL and no archived copy was reachable.</td><td>Seven Turkish-venue closures rest on a pass that could not re-read it.</td><td>Fetch a complete repository, mirror or Wayback PDF, then scan its full species list against the closures.</td></tr>
+<tr><td>ILGAZ22</td><td>Environ Sci Pollut Res 29:31923; 15-species mineral table</td><td>Repository copy was TCP-unreachable when the shard was merged; access has been intermittent.</td><td>Closures that relied on its species list.</td><td>Re-fetch from the repository when it answers; the paper was read successfully once.</td></tr>
+<tr><td>JP49</td><td>Japanese food-composition tables</td><td>Species are indexed under Japanese vernacular names, so binomial searches miss rows.</td><td>Japanese-venue closures and any taxon listed only by vernacular name.</td><td>Build a vernacular-name ↔ binomial mapping table, then re-scan.</td></tr>
+<tr><td>KREULA76 / KREULA78</td><td>Karstenia 16 and 1978 Finnish composition papers</td><td>Finnish vernacular names, not binomials.</td><td>Finnish-venue closures. Karstenia 16 was read, but its secondary rows were excluded.</td><td>Build a Finnish-name mapping table and re-read the tables.</td></tr>
+<tr><td>XING16</td><td>Shipin Kexue / Food Science 37(8)</td><td>The plain-HTTP PDF endpoint now returns only 262–425 KB of a 1.96 MB file.</td><td>Two profiles remain verified from an earlier complete read, but future re-reads are not reliable.</td><td>Obtain a complete copy (full-size fetch, matching archived snapshot, or the printed journal).</td></tr>
+<tr><td>Elmastaş et al. 2026, <i>Lipids</i>, doi 10.1002/lipd.70087</td><td>Fatty-acid profiles of 14 wild taxa, including 10 <i>Ramaria</i></td><td>HTTP 403 at Wiley with no archive or repository copy; the abstract names only one species, so the species list is unobtainable.</td><td>26 closed and 2 deferred <i>Ramaria</i> taxa cannot be checked against it.</td><td>Obtain an accessible copy, then scan the species list. Importable yield is likely small because most data are relative fatty-acid percentages.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><b>Data deliberately not accepted.</b> The verified panel generally excludes abstract-only values, secondary reproductions, genus-level or <i>cf.</i>/<i>sp.</i> attributions, relative fatty-acid percentages treated as concentrations, extract chemistry, mycelium when the food form is the fruiting body, ranges without a mean, and values that are physically impossible against the source's own ash or mass closure. Where a derived or compilation row was retained, it is flagged in section 1 rather than presented as a primary table. Values excluded altogether are in section 2 with the reason.</p>
+
+<p><b>Other limits.</b> <span data-count="audit"></span> profiles remain audit-unverified because only a degraded copy of the source could be read. <span data-count="unmatchedProfiles"></span> profiles use source names that could not be confidently matched to a catalogue taxon; they are retained and marked “unmatched to catalogue”. Mass bases are source-specific; many rows are dry-weight or dried-sample values and are not interchangeable with fresh-weight food tables.</p>
+</section>
+
+</main>
+
+<footer>
+<p>Built <span id="build-date"></span> from <span id="source-name"></span>. This site is a research index, not dietary or safety advice.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
